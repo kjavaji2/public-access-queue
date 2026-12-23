@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,xcolor,fancyhdr,hyperref}
+\geometry{left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=14pt,headsep=9mm}
+\definecolor{ink}{HTML}{142841}
+\definecolor{accent}{HTML}{00695F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={When a longer queue serves fewer applicants},
+pdfauthor={Karan Javaji},pdfsubject={Industrial organization and market design, preprint v1.0.0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Karan Javaji}
+\fancyhead[R]{\sffamily\small\color{accent}Strategic supply and public access guarantees}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Industrial organization\quad$\cdot$\quad v1.0.0}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\color{ink}\bfseries #1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\adv}{\varphi}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\noindent{\color{accent}\sffamily\bfseries MARKET DESIGN\quad / \quad INDUSTRIAL ORGANIZATION\hfill 23 December 2026}
+\par\bigskip
+\noindent{\raggedright\fontsize{19}{23}\selectfont\bfseries\color{ink}When a longer queue serves fewer applicants\par}
+\medskip
+\noindent{\large\color{ink}Strategic supply and the design of public access guarantees}\par
+\medskip
+\noindent{\large Karan Javaji}\quad\href{https://orcid.org/0009-0007-0694-5602}{\small ORCID 0009-0007-0694-5602}\quad\href{https://doi.org/10.5281/zenodo.25551978}{\small DOI 10.5281/zenodo.25551978}
+\par\bigskip
+\begingroup\small\noindent\textbf{Abstract.}
+A public provider can serve one approved applicant if no private supplier bids. An unused slot passes to the next applicant. Two suppliers compete for sales but lose downstream profit whenever an applicant enters their markets. Joint refusal can therefore be profitable even when it cannot prevent today's entry. It consumes the guarantee and can prevent entry tomorrow. For every integer $k\ge2$ there are primitives at which adding one applicant reduces expected total service from arbitrarily close to $k$ to exactly one in every subgame-perfect equilibrium with independent mixing. The result needs a commonly known list, a positive bid cost and, for $k\ge3$, a discount factor below about $0.62$. The same parameters generate repeated drops as the list grows. An arbitrarily small probability of retiring an unused slot after the first private award can restore nearly complete service in suitable markets. Revealing the realization before bidding can eliminate this gain. We characterize the optimal public signal at a fixed probability of retention and derive testable restrictions on no-bid rates. Controlled access to frontier AI motivates the analysis. Eligibility is taken as given.
+\par\medskip
+\noindent\textbf{JEL} D43, D44, D82, L13, L42\qquad\textbf{Keywords} foreclosure, procurement, public option, AI access
+\par\endgroup
+
+\section{The puzzle}
+A public computing facility can complete one approved project. It holds this capacity in reserve while commercial providers quote. A sale saves the public slot for a later project. The facility might naturally prefer to keep that option open for as long as possible. A provider that expects to compete with these projects downstream may prefer to exhaust it immediately.
+
+The first applicant is assured service either way. Refusing to bid for this applicant may still be individually rational. When both firms decline, the facility must use its only slot. Every subsequent applicant will then need a commercial provider. An extra name at the end of the list can change the incentives at its very beginning.
+
+Consider four projects with expected service of 3.998. In the example in Section~\ref{sec:example}, adding a fifth reduces service to one. Keeping the unused slot with probability $0.97$ after the first private award raises expected service to 4.854. Announcing the outcome of the same lottery before bids brings service back to one. The difference arises with a fixed price ceiling, identical projects and two competing suppliers. It requires a positive bid preparation cost and a last applicant whom everyone knows to be last.
+
+Three results explain the example. First, a common continuation cost pins down the probability of joint refusal even though the last contest admits asymmetric equilibria. When the guarantee is spent immediately, the payoff and coverage reset. Exact cycles of any finite period can result for suitable discount factors, including immediate exhaustion for every list when $\delta R\ge B$, where $B$ is the largest net gain from a sale. Second, the coverage function has a kink at complete refusal. Depending on the prior, the best public signal conceals the outcome or reveals it only sometimes. Third, the no-bid frequency identifies the shadow cost of preserving the slot under exogenous variation in retention. Other list lengths provide out-of-sample restrictions.
+
+\clearpage
+\section{Related work}
+\subhead{Competition with a public option}
+The closest mechanism is Mekonnen~\cite{mekonnen}. Restricting private supply congests a public alternative and raises willingness to pay for guaranteed service. The analysis extends to oligopoly. Here the buyer's price ceiling is fixed. Exhaustion changes whether a different future buyer can enter. A second close result is Ehrhart, Fleck and Ott~\cite{ehrhart}. Reducing procurement volume when participation is low can depress costly entry. Here tender size stays at one and extending the list increases the number of potential contracts. The adverse response is to the continuation value of a scarce alternative.
+
+\subhead{Foreclosure}
+Bourreau et al.~\cite{bourreau} study partial foreclosure under upstream competition. Atiyas, Doganoglu and Inceoglu~\cite{atiyas} exhibit equilibria with complete exclusion. Fumagalli and Motta~\cite{fumagalli} study dynamic exclusion through a rival's need for initial profits. Strategic denial has substantial precedents. In the present game suppliers sometimes decline an applicant whom they know they cannot exclude. The effect on later, distinct applicants sustains the refusal.
+
+\subhead{Refusal and horizon effects}
+Jehiel and Moldovanu~\cite{jm95a,jm95b} show that negative externalities among buyers delay trade. With a deadline, a transaction can occur only in the last stages before it. Without one, long periods of waiting can alternate with short periods of activity. They also show that some agents do best by staying out of a market although this does not spare them the externality~\cite{jm96}. These are the closest precedents we found for refusal driven by externalities and for dependence on the horizon. Our suppliers also decline a trade they cannot prevent. Here refusal is on the selling side, works by exhausting a third party's capacity, and is measured by the number served as the list grows. Bernheim~\cite{bernheim} and Hoppe, Jehiel and Moldovanu~\cite{hjm} give earlier cases in which easing entry or adding licenses reduces competition.
+
+\subhead{Participation and policy}
+Sharkey and Sibley~\cite{sharkey} and Elberfeld and Wolfstetter~\cite{elberfeld} study Bertrand pricing with entry costs, where firms mix over entry. Elberfeld and Wolfstetter find that more potential competitors can make market breakdown more likely. Lemma~\ref{lem:entry} adds a common cost of any sale to that contest. Lang and Rosenthal~\cite{lang} study costly bidding on projects. Janssen and Rasmusen~\cite{janssen} analyze Bertrand pricing when the number of active competitors is uncertain. Brocas~\cite{brocas} studies entry under negative auction externalities. Choi and Yorulmazer~\cite{choi} show how a last-resort commitment can reduce its own use. Here the cost of keeping the reserve live arises whenever any quote succeeds. We use the concavification method of Kamenica and Gentzkow~\cite{kg} to characterize optimal disclosure.
+
+\subhead{AI access}
+Gans~\cite{gans1,gans2} studies staged access, pricing and liability in dual-use markets. Sytsma~\cite{sytsma} considers how relative costs shift adoption across channels. Our unit of analysis is procurement after approval. This isolates a market incentive under a fixed admission standard. Neither conventional foreclosure nor the existence of unequal access would by itself distinguish the mechanism developed here.
+
+\section{A single public guarantee}
+A list of $n$ approved projects is common knowledge. Projects are handled in order, one per date. Each is a distinct potential entrant. The remaining list, bids, awards and availability of the guarantee are public. There is no recall or waiting. The same two risk-neutral integrated firms supply the input at every date. Neither has a private capacity limit. Both discount between dates by $\delta\in(0,1)$.
+
+\subhead{Timing and payoffs}
+At each date each supplier simultaneously refuses or quotes a margin $x\in[0,M]$ above common delivery cost $K$. A quote incurs real preparation cost $f\in(0,M)$ even if it loses. The applicant has authorized purchase at the lowest acceptable quote, with a fair tie break. A private winner earns the margin $x$. If neither quotes, the project receives service only if the public slot is live. Public delivery uses up the slot. A private award leaves it live if it was live. Once spent, it cannot return.
+
+Service through either route imposes a present-value downstream profit loss $R$ on \emph{each} supplier, charged once at that date. The buyer receives equivalent productive capability by either route. No supplier earns a margin on public delivery. Outside payoffs are normalized to zero. Throughout,
+\begin{equation}\label{eq:region}
+ B=M-f,\qquad R>B.
+\end{equation}
+This puts the unbacked market in the region of complete exclusion, as proved below. Suppliers cannot sell future access rights, agree on bids or make offers contingent across projects. We use subgame-perfect equilibrium with independent behavioral randomization. Strategies may depend on the entire public history. We do not claim that continuation payoffs stay unique when suppliers can correlate their choices in private. The outcome of interest is the expected undiscounted number of projects served.
+
+\subhead{Where the loss and ceiling can come from}
+In each of $n$ distinct downstream markets let inverse demand net of marginal cost be $q-Q$, where $Q$ is output and $q>0$. Two local divisions compete in quantities. With $m$ active firms the best response to other output $Q_{-i}$ is $\max\{0,(q-Q_{-i})/2\}$, giving operating profit $q^2/(m+1)^2$ in symmetric Cournot equilibrium. Entry changes profit from $q^2/9$ to $q^2/16$. Thus $R=7q^2/144$. An entrant also bears launch cost $F$ on service, so $M=q^2/16-F-K$ can be its actual willingness to pay above delivery cost. Let the public route cost the buyer $K+M$, with purchase on indifference. The procurement rule then respects willingness to pay. A lower binding budget ceiling is another interpretation.
+
+This example also limits the argument. With no delivery or launch cost and no binding ceiling, $M-R=q^2/72$. If $f<q^2/72$, complete exclusion fails. Conversely, any $R>M>f>0$ can be obtained by choosing $q$ for the required loss and setting $F+K=q^2/16-M$. Adding projects means adding markets, so each division's loss stays fixed.
+\section{Bidding when preserving the slot is costly}\label{sec:stage}
+Consider a contest in which each firm pays $d\ge0$ whenever \emph{any} quote is made. Both receive zero under joint refusal. A firm also pays $f$ when quoting and earns $x$ if it wins. Write $a_i$ for the probability that firm $i$ refuses. Against $j$, a quote at $x$ wins with probability
+\[
+ w_j(x)=a_j+\Pr(j\text{ quotes above }x)+\tfrac12\Pr(j\text{ quotes }x).
+\]
+Its advantage over refusing is $xw_j(x)-f-da_j$. The additional cost $d$ affects the comparison only when the other supplier refuses.
+\begin{lem}[Participation]\label{lem:entry}
+For $d\ge B$ both refuse with certainty. For $0<d<B$, in every equilibrium each firm refuses with probability $a(d)=f/(M-d)$. Each firm's expected payoff is $-d(1-a(d))$. For $d=0$ both earn zero. The larger individual refusal probability is $f/M$, and the smaller can be lower.
+\end{lem}
+\begin{proof}
+Against certain refusal the only potentially optimal quote is $M$. If $d>B$ it loses money. If $d\le B$ and a single bidder quotes $M$ with probability $b>0$, the other can bid just below $M$, with limiting advantage $B-d(1-b)>0$. Thus any active equilibrium has both firms quoting with positive probability. Joint refusal itself is an equilibrium exactly when $d\ge B$.
+
+Let $U_i=\sup_x xw_j(x)$. Every active firm has $U_i\ge f+da_j$, with equality if it also refuses. Almost every realized quote attains $U_i$ and hence is at least $f$. There can be no common price atom. Slightly undercutting a shared atom gains half the tie mass at arbitrarily small price cost. The two conditional bid distributions have the same essential infimum $\ell$. Otherwise the lower bidder could increase any quote strictly below the other's infimum while winning for sure. Bids approaching $\ell$ give $U_i\le\ell$ and deviations just below it give $U_i\ge\ell$.
+
+Let $H$ be the larger essential supremum. Pick a firm $i$ attaining that upper endpoint whose opponent has no atom there, choosing the atom holder if one exists. Along optimal bids tending to $H$, or at the atom, winning probability tends to $a_j$. Hence $\ell=Ha_j$. Either firm can obtain gross revenue arbitrarily close to at least $M$ times its opponent's refusal rate. Consequently $H=M$, $a_j>0$, $a_i\le a_j$, and
+\[
+ Ma_j=\ell=f+da_i\ge f+da_j .
+\]
+For $d>0$ this forces equality of both rates and $d<B$. For $d=0$ it gives the asserted larger rate. Substitution in the payoff from refusal proves the payoff claims, including the case where one firm always bids at $d=0$.
+
+For existence when $d<B$, put $a=f/(M-d)$ and $\ell=Ma$. Give each firm unconditional quote distribution $G(x)=1-\ell/x$ on $[\ell,M]$, zero below, with remaining mass $a$ on refusal. Every bid in the support yields $\ell=f+da$ gross, and lower bids do worse. At $d=0$, one firm may instead move some refusal mass to a quote at $M$. This preserves gross payoffs below $M$ and makes a competing cap bid weakly worse.
+\end{proof}
+
+\subhead{The supplier's continuation loss}
+Without a slot the current contest has $d=R$. Starting at the last date, Lemma~\ref{lem:entry} and~\eqref{eq:region} imply certain refusal, no service and zero future payoffs after every history without a slot. With the slot live and $t$ projects left, write $-L_t$ for each supplier's continuation payoff and $W_t$ for expected service. Set $L_0=W_0=0$ and define
+\begin{equation}\label{eq:a}
+ a(d)=
+ \begin{cases}
+ f/(M-d),&0\le d<B,\\
+ 1,&d\ge B.
+ \end{cases}
+\end{equation}
+
+\begin{prop}[Unique payoff and coverage]\label{prop:path}
+Every subgame-perfect equilibrium gives the same pair $(L_t,W_t)$ after every history with a live slot and $t$ projects left. With $d_t=\delta L_{t-1}$ and $a_t=a(d_t)$,
+\begin{equation}\label{eq:path}
+ L_t=R+d_t(1-a_t),\qquad W_t=1+(1-a_t^2)W_{t-1}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Service now is certain and costs both firms $R$ regardless of the source. Under joint refusal the slot is used and continuation is zero. A private award keeps it live. If the continuation payoff is unique, the difference is a common cost $d_t$ whenever anyone quotes. Lemma~\ref{lem:entry} therefore applies. At $t=1$ the payoff is $-R$ and one applicant is served. The convention for $a(0)$ multiplies zeros in both equations. At every later date $d_t>0$, so independent mixing makes the probability of joint refusal $a_t^2$. Substitution proves both claims by induction. The stage constructions give an equilibrium at every history.
+\end{proof}
+
+There are two different probabilities in~\eqref{eq:path}. A supplier evaluating refusal faces one rival, so its continuation cost is multiplied by $1-a_t$. The public slot survives if at least one supplier bids, an event with probability $1-a_t^2$. Charging either expression to both sides would change the policy problem.
+
+\section{When one more applicant ends private service}
+\begin{thm}[A longer list can serve fewer applicants]\label{thm:cycle}
+If $d_{k+1}\ge B$, then $(L_{t+k},W_{t+k})=(L_t,W_t)$ for every $t\ge1$. If $k+1$ is the first such index, the least period is $k$.
+
+For every integer $k\ge2$ and $\varepsilon>0$, there is a nonempty open set of primitives with $f>0$ for which the first such index is $k+1$ and
+\[
+ W_k>k-\varepsilon,\qquad W_{k+1}=1 .
+\]
+The primitives are identical across the two lists. The additional project can be appended last.
+\end{thm}
+\begin{proof}
+At $d_{k+1}\ge B$ both suppliers refuse and $(L_{k+1},W_{k+1})=(R,1)=(L_1,W_1)$. The same deterministic map applies thereafter. If this is the first reset, $W_t>1$ for $2\le t\le k$, so no shorter period works.
+
+Normalize $M=1$, fix $\delta=1/2$ and put $S_j=\sum_{i=1}^j\delta^i$, with $S_0=0$. Choose
+\begin{equation}\label{eq:window}
+ 1/S_k<R<1/S_{k-1}.
+\end{equation}
+In particular $R>1$. As $f\downarrow0$ through positive values, induction gives $d_t\to R S_{t-1}<1$, $a_t\to0$ and $W_t\to t$ through $t=k$. Indeed, at each of these steps the limiting denominator $1-RS_{t-1}$ is positive and $d_{t+1}=\delta R+\delta d_t(1-a_t)$. Thus $d_{k+1}\to RS_k>1$. Choose a single positive $f$ sufficiently small that all earlier steps are interior, the last threshold is crossed strictly, and the service bound holds. Continuity preserves these strict comparisons in a neighborhood, including variations in $M$ and $\delta$.
+\end{proof}
+
+\subhead{An exact small-market criterion}
+Put $x=\delta R$. Then $W_2>1$ and $W_3=1$ if and only if
+\begin{equation}\label{eq:two}
+ M/(1+\delta)\le x<B.
+\end{equation}
+Indeed, $W_2>1$ requires $x<B$. In that region,
+\[
+ (M-x)(d_3-B)=(B-x)((1+\delta)x-M).
+\]
+For $M=1$, $R=1.05$, $\delta=0.8$ and $f=0.05$, $a_2=5/16$ and $d_3=1.302$. Expected service alternates between $1$ and $487/256$ as the list grows.
+
+\subhead{Quantifiers and robustness}
+The theorem does not give arbitrarily large losses for a fixed positive cost ratio. Since $a_t\ge f/M$, comparison with a geometric series gives $W_n\le (M/f)^2$ for every $n$. The window~\eqref{eq:window} also narrows with $k$.
+
+The construction needs impatient suppliers when $k$ is large. Since $W_{t-1}\ge1$ and each later step adds at most one, $W_k\le k-a_t^2$ for $2\le t\le k$. If $W_k>k-\varepsilon$ then $a_t<\sqrt\varepsilon$ at these dates, so $d_k\ge R\sum_{i=1}^{k-1}\delta^i(1-\sqrt\varepsilon)^{i-1}$. An interior date $k$ has $d_k<B<R$. Hence $\sum_{i=1}^{k-1}\delta^i(1-\sqrt\varepsilon)^{i-1}<1$. As $\varepsilon\to0$, near-complete service on three projects therefore requires $\delta$ below about $0.618$, on four about $0.544$, and the bound falls to $1/2$ as $k$ grows. When $\delta R\ge B$ the guarantee serves exactly one applicant at every list length.
+
+The result uses $f>0$ in an essential way. At $f=0$, both suppliers quoting a zero margin at every date is a subgame-perfect equilibrium that serves every applicant, with or without the slot. Any positive $f$ removes it, because a quote can then recover its cost only when the rival refuses. The equilibrium outcome is therefore discontinuous at $f=0$.
+
+\subhead{A list that ends at random}
+The drop relies on a last applicant whom everyone knows to be last. Suppose instead that after each date the list continues with probability $\gamma$, and put $g=\delta\gamma$. Consider a stationary equilibrium in which a spent slot means refusal. It has a constant cost $d$ solving $d=gR+gd[1-a(d)]$. If $gR\ge B$ the slot is spent at once. If $gR<B$ the difference between the two sides is increasing in $d$, negative at zero and equal to $B-gR>0$ at $B$. There is then a unique interior $d^*$ with partial refusal $a^*=f/(M-d^*)$, and expected service $1/[1-\gamma(1-a^{*2})]$ is continuous in every primitive. At $M=1$, $R=1.10$, $\delta=0.50$, $f=0.001$ and $\gamma=1$, $a^*$ is about $0.110$ and expected service about $82.5$, where the known-length model cycles through about $1$, $2$, $3$ and $3.998$. Equilibria keyed to calendar time may also exist in the unending game, so we claim no uniqueness there. The cliff belongs to the known last name.
+
+Small known project-specific variations are allowed around any strict example for a fixed pair of lists. Replace $R,M,f$ at each step by that project's parameters and use the payoff of the remaining ordered list in place of $L_{t-1}$. With full exclusion in all unbacked markets, the same backward proof applies. Continuity on the two finite lists preserves strict inequalities and the one-project outcome. Exact periodicity still requires repetition of the transition map.
+\section{Designing the first handoff}\label{sec:design}
+Suppose the authority keeps the current guarantee intact. After the first private award it will carry the unused slot to the remaining $k\ge1$ applicants with probability $z$ and otherwise release it to a use that does not affect these suppliers. From the second applicant onward carryover is automatic. The rule is binding, the draw is independent of bids and the realization is unknown at the time of bidding. A first-round public award always uses up the slot.
+
+Let $D=\delta L_k$. The cost of saving the slot is $zD$. Consequently the expected number served is
+\begin{equation}\label{eq:policy}
+ C(z)=1+z[1-a(zD)^2]W_k=1+\frac{W_k}{D}\adv(zD),\qquad
+ \adv(d)=d[1-a(d)^2].
+\end{equation}
+This includes $z=0$, for which the continuation cannot affect service. The objective is coverage within this list. The authority places no weight on any alternative use of the released slot. We optimize the first handoff only and keep the suffix policy fixed.
+
+\begin{thm}[Optimal retention and near-complete recovery]\label{thm:restore}
+There is a unique $p\in(0,B)$ satisfying
+\begin{equation}\label{eq:root}
+ (M-p)^3=f^2(M+p).
+\end{equation}
+The unique coverage-maximizing retention probability is $z^*=\min\{1,p/D\}$. For each fixed $k\ge2$ and every $\eta,\varepsilon>0$ there are open sets of primitives on which
+\[
+ W_k>k-\varepsilon,\quad C(1)=1,\quad 1-\eta<z^*<1,\quad
+ C(z^*)>k+1-\varepsilon .
+\]
+\end{thm}
+\begin{proof}
+On $[0,B)$,
+\[
+ \adv'(d)=1-\frac{f^2(M+d)}{(M-d)^3},
+ \qquad \adv''(d)=-\frac{2f^2(2M+d)}{(M-d)^4}<0.
+\]
+The derivative starts positive and is negative just before $B$. The function vanishes for $d\ge B$. This proves the optimum. An equivalent algebraic check, for $0\le x<B$, is
+\begin{equation}\label{eq:gap}
+ (M+p)(M-x)^2[\adv(p)-\adv(x)]
+ =(p-x)^2[2M^2-x(M+p)].
+\end{equation}
+
+Use~\eqref{eq:window} and choose $R=(1+\rho)/S_k$ with $\rho>0$ small. As $f\downarrow0$, $D\to1+\rho$ and $p\to1$ by~\eqref{eq:root}. Also $a(p)^2=f^2/(1-p)^2=(1-p)/(1+p)\to0$. Hence $z^*\to1/(1+\rho)$ and $C(z^*)\to1+k/(1+\rho)$. First choose $\rho$ sufficiently small for strict slack in the two target bounds, then choose $f>0$ sufficiently small for all four conclusions. As in Theorem~\ref{thm:cycle}, strict threshold comparisons and continuity give an open set.
+\end{proof}
+
+The order of choices matters. A vanishing change to retention need not have a large effect in a fixed market. The result concerns a family of markets near the threshold. It also requires credible retirement. If a planner cares only about this list, it will want to restore any retired slot once current bids are binding. An enforceable commitment to an alternative use, or an independently scheduled availability constraint, would be needed.
+
+\subsection{Disclosure at a fixed retention probability}
+Suppose instead that $z$ is fixed. A binary availability state is drawn independently of the suppliers before bids. If the first award is private, the unused slot continues exactly in the available state. If the first award is public, the state is irrelevant. Before bidding both firms receive the same public signal about availability. They observe no other information about it. The designer commits to the signal law.
+
+For posterior probability $u$ the conditional cost is $d=Du$, with prior mean $\mu=Dz$. Conditional coverage is $1+(W_k/D)\adv(d)$. Any distribution of the conditional cost $d=Du$ on $[0,D]$ with mean $\mu$ is feasible. Indeed, for prior $0<z<1$ and posterior law $\nu$ on $u$, give messages conditional densities $u/z$ and $(1-u)/(1-z)$ relative to $\nu$ in the available and unavailable states. Bayes' rule gives exactly $u$. Endpoint priors are degenerate.
+
+\begin{thm}[Optimal public disclosure]\label{thm:signal}
+If $D\le B$, pooling all messages maximizes coverage. If $D>B$, let $r\in(p,B)$ be the unique solution of
+\begin{equation}\label{eq:tangent}
+ \adv(r)+(D-r)\adv'(r)=0 .
+\end{equation}
+Then maximum expected service is $1+(W_k/D)V(\mu)$, where
+\[
+ V(\mu)=
+ \begin{cases}
+ \adv(\mu),&0\le\mu\le r,\\[2pt]
+ \displaystyle\frac{D-\mu}{D-r}\adv(r),& r<\mu\le D .
+ \end{cases}
+\]
+Pool for $\mu\le r$. For $\mu>r$ induce posteriors $r/D$ and $1$, with respective probabilities $(D-\mu)/(D-r)$ and $(\mu-r)/(D-r)$. For $D\ge B$, full disclosure yields exactly one service at every prior.
+\end{thm}
+\begin{proof}
+If $D\le B$, $\adv$ is concave over the feasible interval, including the continuous endpoint. For $D>B$ the left side of~\eqref{eq:tangent} is positive at $p$, negative in the limit at $B$ and strictly decreasing between them, with derivative $(D-r)\adv''(r)$. Its root makes the line from $(r,\adv(r))$ to $(D,0)$ tangent. The line dominates the concave part to the right of $r$ and is nonnegative on $[B,D]$. Thus $V$ is a concave majorant. Jensen's inequality gives the upper bound and the displayed signal attains it. Under full disclosure the only costs are $0$ and $D$, both yielding zero gain when $D\ge B$.
+\end{proof}
+
+For high priors some messages announce certain continuation and induce joint refusal. The other messages keep the shadow cost low enough to attract participation. The signal concerns administrative availability alone. Any information required for a safety decision must be given to the responsible parties before approval. The theorem holds the prior probability of administrative availability fixed. The actual frequency of carryover changes with bidding.
+
+\subsection{What if time can substitute for retirement?}
+There is a useful dominance check. If the authority can delay a retained slot so the suppliers' discount factor on the suffix becomes $z\delta$, and the delay has no other effect, it can always retain the slot. The first contest has the same cost $zD$ as in~\eqref{eq:policy}. The remaining list now receives the slot after every private award. Expected service increases by
+\[
+ (1-z)[1-a(zD)^2]W_k
+\]
+for $0<z\le1$. This gain is strict for an interior optimal lottery. The lottery is therefore a constrained solution for fixed dates. With costless flexible dates the larger design problem changes. Deadlines, waiting costs and any effect on downstream losses matter for that comparison.
+
+\section{An example and a way to reject the model}\label{sec:example}
+Take $M=1$, $R=1.10$ and $\delta=0.50$. The four-project suffix of the longer list is identical in primitives to the short list. Table~\ref{tab:policy} changes only the bid cost. It illustrates the parameter sensitivity of complete refusal.
+
+\begin{table}[ht]
+\centering\small
+\caption{Expected projects served with one public slot}\label{tab:policy}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& Four & \multicolumn{5}{c}{Five applicants}\\
+\cmidrule(l){3-7}
+$f$ & $W_4$ & $D$ & $C(1)$ & $C(0.97)$ & $z^*$ & $C(z^*)$\\
+\midrule
+0.001 & 3.9981 & 1.0180 & 1.0000 & 4.8536 & 0.9700 & 4.8536\\
+0.002 & 3.9932 & 1.0062 & 1.0000 & 4.8464 & 0.9740 & 4.8502\\
+0.003 & 3.9863 & 0.9958 & 2.9905 & 4.8368 & 0.9781 & 4.8473\\
+0.005 & 3.9690 & 0.9778 & 4.7681 & 4.8137 & 0.9853 & 4.8376\\
+0.010 & 3.9184 & 0.9443 & 4.7923 & 4.7471 & 0.9977 & 4.7928\\
+0.020 & 3.8181 & 0.9016 & 4.6604 & 4.6094 & 1.0000 & 4.6604\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.91\linewidth}\footnotesize
+Calculated from~\eqref{eq:path}--\eqref{eq:root}. $D$ is the suppliers' discounted loss from a guaranteed four-project suffix. $z$ applies only after the first private award. Counts include private and public service. All quantities are illustrative.
+\end{minipage}
+\end{table}
+
+At $f=0.001$, automatic carryover induces immediate joint refusal. Under a draw after bidding with $z=0.97$, the probability of first-round joint refusal falls to approximately $0.00633$. If availability is revealed before bids, the available state induces immediate refusal and the unavailable state leaves the suffix without protection. Either way only one project is served.
+
+Now hold the prior at $0.99$. Both pooling and full disclosure yield one. Since $r/D$ is approximately $0.97883$, partial disclosure helps. Even a simple signal with posteriors $0.975$ and $1$ and weights $0.4$ and $0.6$ gives expected service of $2.5314$. To implement it, always send the first message if the slot will be unavailable and send it with probability $0.39/0.99$ if it will be available. The feasibility of this signal depends only on the prior, while its performance depends on the market.
+
+At $f=0.020$, automatic continuation is optimal. Increasing preparation costs can make the guarantee less threatening to suppliers by weakening private participation farther down the list. This indirect effect can raise coverage today even while coverage falls for the shorter list. Real preparation costs still consume resources, so this comparison gives no welfare case for increasing them.
+\subsection{Identification from empty tenders}
+Let $h(z)$ be the probability that neither supplier bids in the first round, holding the suffix fixed, with retention $z>0$ resolved after bids. Suppose comparable lists differ exogenously in $z$, the ceiling $M$ is observed in margin units, and firms know their common parameters. In an interior region with $h(z)<1$,
+\begin{equation}\label{eq:line}
+ \frac{1}{\sqrt{h(z)}}=\frac{M}{f}-\frac{D}{f}z .
+\end{equation}
+This follows directly from Lemma~\ref{lem:entry}. Two distinct interior probabilities identify $f$ from the intercept and $D$ from the slope. Additional probabilities test linearity and the implied cutoff $z=B/D$ when it is feasible. At $z=0$ the selection issue in the lemma matters, so the intercept is an extrapolation. Without $M$ only cost ratios are recovered.
+
+There is a further restriction across suffixes. Write $h_t$ for the first-round no-bid probability with $t\ge2$ applicants and automatic carryover, and suppose $f$ is known or identified. At an interior observation, set $a_t=\sqrt{h_t}$ and $d_t=M-f/a_t$. With interior observations for $t=2,3$,
+\begin{equation}\label{eq:recover}
+ \delta=\frac{d_3-d_2}{d_2(1-a_2)},\qquad R=d_2/\delta,\qquad
+ d_{t+1}=d_2+\delta d_t(1-a_t).
+\end{equation}
+This follows by multiplying the first equation in~\eqref{eq:path} by $\delta$. A recovered discount factor outside $(0,1)$ or a loss violating~\eqref{eq:region} rejects the specification. Subsequent no-bid rates and service counts require no new parameters. A fully silent tender supplies only $d_t\ge B$. The denominator in~\eqref{eq:recover} can be small, so sampling error matters.
+
+A useful comparison keeps the initial tender and the first project's entitlement identical while varying only the later list. With new suppliers at every date who have no exposure to subsequent entry, the common continuation cost is zero. Under a fixed symmetric selection, $W_t=1+[1-(f/M)^2]W_{t-1}$, strictly increasing. Under asymmetric selection at zero cost, the probability of joint refusal is at most $(f/M)^2<1$. Thus even allowing selection, the first tender cannot go completely silent with a live guarantee in this benchmark.
+
+Records would need to distinguish no invitation, safety denial, no bid, a rejected bid and a failed delivery. Selection into longer queues, changes in the bidder pool, coordinated behavior and private information about costs can all confound a comparison. The restrictions in~\eqref{eq:line} and~\eqref{eq:recover} are potential rejection tests. They do not establish that any existing program behaves this way.
+
+\section{Motivation: controlled AI access}
+Anthropic describes selective access for defensive work in Project Glasswing~\cite{glasswing}. Mosk~\cite{mosk} reports changes in disclosures by participating firms and a reallocation of work by external researchers. OpenAI describes a trusted-access review for its Rosalind Academic Plan~\cite{rosalind}. These examples motivate a distinction between eligibility and productive access. We have no evidence that either program operates this queue, that providers have refused approved applicants for commercial reasons, or that a one-slot public substitute currently exists for either model.
+
+\subhead{Who loses access}
+Consider a lottery over positions among otherwise identical outsiders. Each is served with probability $W_n/n$. Against incumbents with assured access, the probability gap is $1-W_n/n$. For the first row of Table~\ref{tab:policy}, the gap moves from about $0.05$ percentage points to $80$ points, falling to about $2.93$ points under late resolution at $z=0.97$. Under fixed priority, the first project always receives service and later projects bear all exclusion at a reset. The comparison measures opportunity to undertake an independent project. Country income and wealth require further assumptions about ownership, taxes, wages, knowledge retention and alternative providers.
+
+\subhead{Which access counts}
+A shared service that delivers a report can benefit a recipient without enabling it to compete independently. If public delivery fails to create a rival, the assumption of equal downstream losses fails. With a private loss $R$ and public loss $R_0$, the cost of inducing a private award becomes $R-R_0+zD$, where the suffix value must be recomputed. If $R_0=0$, private participation is already blocked by $R>B$ for nonnegative suffix losses. The capacity to provide equivalent service is economically essential.
+
+\subhead{Holding approval fixed leaves total risk open}
+The public resource constraint and a constraint on total harmful exposure are different. Increased private service can raise total exposure even as the public slot goes unused. For a candidate rule $s$, one possible screening requirement for each harm category $j$ and affected group $g$ is
+\[
+ \sup_{\theta\in\Theta}\E_\theta[H_{jg}(s)]\le b_{jg},\qquad
+ \sup_{\theta\in\Theta}\Pr_\theta\{H_{jg}(s)>c_{jg}\}\le \alpha_{jg}.
+\]
+Here $H$ is aggregate loss over a fixed horizon, $\Theta$ a documented set of plausible joint risk models, and the limits are specified outside this game. Account for correlated failures and harm to third parties. Compare avoided disruption and recovery in cybersecurity, public-health outcomes and severe tail risks in biological research, and fraud losses, redress and false exclusions in digital finance. Approval alone supplies none of these quantities. If the feasible set is unknown, the coverage ranking cannot rank policies by safety.
+
+\section{Limits and conclusion}
+The conclusion depends on repeated downstream exposure, a scarce equivalent guarantee, binding tender terms, and a known finite horizon. The analysis covers exactly one slot. We do not characterize two or more. A public agency with unlimited capacity, an unintegrated supplier able to serve profitably, or a binding multi-project contract can change the game. An integrated firm may also supply its own downstream unit or negotiate transfers outside the tender. The analysis excludes those choices. A theory of the best overall policy would price preparation costs, waiting, public capacity, entry surplus and harm together.
+
+The economic distinction is between promising service to the applicant at hand and promising to preserve unused capacity for the next one. Providers can favor the first promise and resist the second. A change in when the second promise is resolved can change coverage even when its ex ante probability is fixed.
+\section*{Verification and disclosure}
+The companion archive contains the LaTeX source, Lean 4.8.0 proofs, a Python program using rational arithmetic and a replay transcript. The author used AI to formulate the model, search the literature, develop the arguments, draft the paper, and write and test the code, and is responsible for all claims. This preprint has not been peer reviewed. The text is released under CC BY 4.0 and the code under the MIT license. The numerical examples are constructed, with no fitted parameters or observations about actual bidding.
+
+\subhead{Formal scope}
+In \texttt{Equilibrium.lean}, each bid law is an arbitrary finite Borel subprobability measure on the real line. Missing mass is refusal. The definition \texttt{Reply} uses the standard mixed best-response conditions. Adding $f+d$ to payoffs gives refusal value $f+da_j$ and quote value $xw_j(x)$. No pure action can exceed equilibrium value and almost every action played attains it. These conditions directly define equilibrium in the formalization. We do not derive them from a separate expected-utility integral.
+
+The formal argument replaces the upper endpoint step in Lemma~\ref{lem:entry} with a small-tail argument. Undercutting gives the weak-tail upper bound at each price. At any optimal positive bid, this forces equality with the strict-tail revenue as well. In the union of both firms' optimal bid sets there is a price with arbitrarily small total mass strictly above it. To see this, take the largest such price if it exists, or apply continuity of a finite measure along an increasing sequence approaching the supremum. The common gross return is thus at most $M\max_i a_i$. A cap deviation gives the reverse bound.
+
+\texttt{Existence.lean} constructs the symmetric strategy as a Stieltjes measure. \texttt{Dynamic.lean} verifies the no-slot result and the backed payoff recursion under the stated continuation payoffs, with existence at every horizon. \texttt{Queue.lean} proves the reset identity, periodicity, the two-project criterion and selected algebraic identities. \texttt{Cliff.lean} proves the arbitrary-$k$ service drop for positive costs, using $\delta=1/2$, $M=1$ and $R=1+\tfrac32\,2^{-k}$. \texttt{Design.lean} checks the service formula under best responses, strict improvement over early disclosure and automatic retention when $D\ge B$ and $0<zD<B$, and strict optimality of $p/D$ in this region given the cubic root. The reduction from public histories to continuation values, openness, root existence, the near-recovery limit and the full optimal signal theorem remain written arguments. So do the least-period claim, the bound $W_n\le(M/f)^2$, the asymmetric equilibria at $d=0$, the discount-factor bound and the random-horizon benchmark. The replication program brackets the benchmark's numbers. No result establishes empirical prevalence or priority.
+
+\subhead{Checks a reader can reproduce}
+Starting from the zero state, the replication program computes the example in Table~\ref{tab:policy} with rational numbers. Bisection on the strictly decreasing cubic~\eqref{eq:root} bounds the optimal retention rate. Bounding the increasing retention probability and the decreasing award probability separately then brackets coverage. This bounds the rounding error without assuming the optimizer returned by a numerical routine is exact. The first row's $0.97$ policy and the two-message policy use rational inputs throughout.
+
+For a direct replication of the analytic construction, set $x=2^{-k}$. At the limiting cost the first-round shadow costs for lists of lengths $k$ and $k+1$ are
+\[
+ (1+\tfrac32 x)(1-2x)<1,\qquad
+ (1+\tfrac32 x)(1-x)>1 .
+\]
+The second inequality follows from $0<x\le1/4$. The Lean proof uses the limit from positive costs and selects a common $f>0$. It never requires an equilibrium selection at $f=0$.
+
+\subhead{Availability}
+The versioned companion archive includes the proof sources and a transcript. It is deposited on Zenodo under \href{https://doi.org/10.5281/zenodo.25551978}{DOI 10.5281/zenodo.25551978} and mirrored in the GitHub repository \href{https://github.com/kjavaji2/public-access-queue}{kjavaji2/public-access-queue}. The public articles and program descriptions cited below are background sources. No third-party data are required for the mathematical results or the table.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{glasswing} Anthropic (2026).
+\href{https://www.anthropic.com/project/glasswing}{Project Glasswing}. Program description.
+\bibitem{atiyas} Atiyas, I., T. Doganoglu and F. Inceoglu (2021).
+\href{https://doi.org/10.1007/s11151-020-09766-y}{Upstream competition with complex and unobservable contracts}. \emph{Review of Industrial Organization} 58, 399--429.
+\bibitem{bernheim} Bernheim, B. D. (1984).
+\href{https://doi.org/10.2307/3003665}{Strategic deterrence of sequential entry into an industry}. \emph{RAND Journal of Economics} 15, 1--11.
+\bibitem{bourreau} Bourreau, M., J. Hombert, J. Pouyet and N. Schutz (2011).
+\href{https://johanhombert.github.io/Hombert_2011JIE_VerticalCompetition.pdf}{Upstream competition between vertically integrated firms}. \emph{Journal of Industrial Economics} 59, 677--713.
+\bibitem{brocas} Brocas, I. (2003).
+\href{https://isabellebrocas.org/Research/TD(2003).pdf}{Endogenous entry in auctions with negative externalities}. \emph{Theory and Decision} 54, 125--149.
+\bibitem{choi} Choi, D. B. and T. Yorulmazer (2024).
+\href{https://doi.org/10.1016/j.jfi.2024.101117}{Whatever it takes? Market maker of last resort and its fragility}. \emph{Journal of Financial Intermediation} 60, 101117.
+\bibitem{ehrhart} Ehrhart, K.-M., A.-K. Fleck and M. Ott (2026).
+\href{https://doi.org/10.1016/j.euroecorev.2026.105436}{A small volume reduction that melts down the market: Auctions with endogenous rationing}. \emph{European Economic Review} 189, 105436.
+\bibitem{elberfeld} Elberfeld, W. and E. Wolfstetter (1999).
+\href{https://doi.org/10.1016/S0167-7187(97)00054-4}{A dynamic model of Bertrand competition with entry}. \emph{International Journal of Industrial Organization} 17, 513--525.
+\bibitem{fumagalli} Fumagalli, C. and M. Motta (2020).
+\href{https://doi.org/10.1086/709584}{Dynamic vertical foreclosure}. \emph{Journal of Law and Economics} 63(4), 763--812.
+\bibitem{gans1} Gans, J. S. (2026a).
+\href{https://doi.org/10.3386/w35586}{Staged access and liability for dual-use artificial intelligence}. NBER Working Paper 35586.
+\bibitem{gans2} Gans, J. S. (2026b).
+\href{https://doi.org/10.3386/w35828}{Liability and pricing of dual-use AI}. NBER Working Paper 35828.
+\bibitem{hjm} Hoppe, H. C., P. Jehiel and B. Moldovanu (2006).
+\href{https://doi.org/10.1111/j.1530-9134.2006.00104.x}{License auctions and market structure}. \emph{Journal of Economics \& Management Strategy} 15, 371--396.
+\bibitem{janssen} Janssen, M. and E. Rasmusen (2002).
+\href{https://doi.org/10.1111/1467-6451.00165}{Bertrand competition under uncertainty}. \emph{Journal of Industrial Economics} 50, 11--21.
+\bibitem{jm95a} Jehiel, P. and B. Moldovanu (1995a).
+\href{https://doi.org/10.2307/2171772}{Negative externalities may cause delay in negotiation}. \emph{Econometrica} 63, 1321--1335.
+\bibitem{jm95b} Jehiel, P. and B. Moldovanu (1995b).
+\href{https://doi.org/10.2307/2298080}{Cyclical delay in bargaining with externalities}. \emph{Review of Economic Studies} 62, 619--637.
+\bibitem{jm96} Jehiel, P. and B. Moldovanu (1996).
+\href{https://doi.org/10.2307/2555793}{Strategic nonparticipation}. \emph{RAND Journal of Economics} 27, 84--98.
+\bibitem{kg} Kamenica, E. and M. Gentzkow (2011).
+\href{https://doi.org/10.1257/aer.101.6.2590}{Bayesian persuasion}. \emph{American Economic Review} 101, 2590--2615.
+\bibitem{lang} Lang, K. and R. W. Rosenthal (1991).
+\href{https://ideas.repec.org/a/rje/randje/v22y1991iautumnp329-338.html}{The contractors' game}. \emph{RAND Journal of Economics} 22, 329--338.
+\bibitem{mekonnen} Mekonnen, T. (forthcoming).
+\href{https://arxiv.org/abs/2507.12779}{Luck out or outpay? Competing with a public option}. \emph{American Economic Journal: Microeconomics}. Working paper, arXiv 2507.12779, revision of 3 July 2026.
+\bibitem{mosk} Mosk, T. (2026).
+\href{https://arxiv.org/abs/2611.06629}{Does frontier AI strengthen cyber defense? Evidence from Project Glasswing}. arXiv preprint 2611.06629.
+\bibitem{rosalind} OpenAI (2026).
+\href{https://help.openai.com/en/articles/20001602-rosalind-academic-plan}{Rosalind Academic Plan}. Help Center, accessed 13 December 2026.
+\bibitem{sharkey} Sharkey, W. W. and D. S. Sibley (1993).
+\href{https://doi.org/10.1016/0165-1765(93)90197-K}{A Bertrand model of pricing and entry}. \emph{Economics Letters} 41, 199--206.
+\bibitem{sytsma} Sytsma, T. (2026).
+\href{https://www.rand.org/pubs/research_reports/RRA4996-1.html}{Buying time against AI proliferation: The economics of governed access}. RAND, RR-A4996-1.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,35 @@
+Lean 4.8.0 | Equilibrium
+'QuoteGame.all_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuoteGame.refusal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.8.0 | Existence
+'QuoteGame.symmetric_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.8.0 | Queue
+'AccessQueue.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessQueue.downstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessQueue.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessQueue.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessQueue.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AccessQueue.stationary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.8.0 | Dynamic
+'Dynamic.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.exists_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.8.0 | Cliff
+'Cliff.arbitrary_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.8.0 | Design
+'Design.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.strict_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+f          W4         D5         W5(auto)   W5(.97)    z*         W5(opt)
+0.00100000 3.99806949 1.01797118 1.00000000 4.85357508 0.96999529 4.85357510
+   At z=.97, double refusal probability 0.00633097
+   Tangency as probability 0.97883241
+   .99 pooling, two messages 1.00000000 2.53136458
+0.00200000 3.99316809 1.00623486 1.00000000 4.84636713 0.97399395 4.85016777
+0.00300000 3.98628278 0.99576018 2.99049121 4.83678873 0.97805383 4.84726119
+0.00500000 3.96898672 0.97777778 4.76805669 4.81370612 0.98528101 4.83764121
+0.01000000 3.91837915 0.94425817 4.79227075 4.74705029 0.99770343 4.79280811
+0.02000000 3.81807719 0.90157682 4.66042140 4.60943408 1.00000000 4.66042140
+Exact checks passed.
+Random horizon, stationary d, refusal, service 0.99091603 0.11008397 82.51859009
